@@ -1,5 +1,4 @@
-import { motion, AnimatePresence }  from "framer-motion";
-
+import { motion, AnimatePresence } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
