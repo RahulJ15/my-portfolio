@@ -1,7 +1,5 @@
 
-  # Portfolio with Scrollable Cards
-
-  This is a code bundle for Portfolio with Scrollable Cards. The original project is available at https://www.figma.com/design/YWIcMOerS2KGSDSorR0Ons/Portfolio-with-Scrollable-Cards.
+  # Rahul Jiandani's Portfolio 
 
   ## Running the code
 
