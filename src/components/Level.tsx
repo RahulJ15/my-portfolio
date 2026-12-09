@@ -52,7 +52,7 @@ export default function Level({ level, onClear, best, onRally }: Props) {
       )}
 
       <header className="screen-title">
-        <span className="mono idx">{level.bonus ? '?-? /' : `${level.code} /`}</span>
+        <span className="mono idx">{level.code} /</span>
         <h2>
           <span className="serif-italic">{level.name}</span>
         </h2>
@@ -72,7 +72,7 @@ export default function Level({ level, onClear, best, onRally }: Props) {
 
       <div className="level-grid">
         <div className="level-main">
-          <Dialogue speaker="RAHUL" portrait>
+          <Dialogue speaker="RAHUL" portrait={level.mascot}>
             {level.blurb}
             {level.id === 'lucky' && ` ${talents.tennis.blurb}`}
           </Dialogue>
@@ -84,9 +84,9 @@ export default function Level({ level, onClear, best, onRally }: Props) {
       </div>
 
       <nav className="level-nav pixel">
-        {prev ? <a href={`#/level/${prev.id}`}>◀ {prev.bonus ? '?-?' : prev.code}</a> : <span />}
+        {prev ? <a href={`#/level/${prev.id}`}>◀ LEVEL {prev.code}</a> : <span />}
         <a href="#/map">WORLD MAP</a>
-        {next ? <a href={`#/level/${next.id}`}>{next.bonus ? 'BONUS ?-?' : next.code} ▶</a> : <a href="#/">TITLE ▶</a>}
+        {next ? <a href={`#/level/${next.id}`}>{next.bonus ? 'BONUS ★' : `LEVEL ${next.code}`} ▶</a> : <a href="#/">TITLE ▶</a>}
       </nav>
     </main>
   );

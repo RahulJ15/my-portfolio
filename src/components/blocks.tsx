@@ -22,12 +22,12 @@ export function StageLabel({ children, hint }: { children: ReactNode; hint?: str
   );
 }
 
-/** Classic RPG text box. */
-export function Dialogue({ speaker, portrait, children }: { speaker?: string; portrait?: boolean; children: ReactNode }) {
+/** Classic RPG text box. `portrait` is the image of the mascot outfit speaking. */
+export function Dialogue({ speaker, portrait, children }: { speaker?: string; portrait?: string; children: ReactNode }) {
   return (
     <div className={`dialogue${portrait ? ' has-portrait' : ''}`}>
       {speaker && <span className="dialogue-speaker pixel">{speaker}</span>}
-      {portrait && <img className="dialogue-portrait" src="/mascot-face.png" alt="" />}
+      {portrait && <img className="dialogue-portrait" src={portrait} alt="" />}
       <div className="dialogue-text">{children}</div>
     </div>
   );
@@ -203,7 +203,20 @@ export function PixelBlob({ cols = 72, rows = 28, className = 'pixel-blob' }: { 
   );
 }
 
-/** The mascot: pixel-art Rahul. */
-export function Mascot({ className, alt = '' }: { className?: string; alt?: string }) {
-  return <img className={className} src="/mascot.png" alt={alt} draggable={false} />;
+/** The mascot: pixel-art Rahul as a paper-doll rig (body, presenting arm, two legs)
+ *  so the limbs can animate. Used on the title screen, where his arm gently waves. */
+export function Mascot({ className = '', alt = '' }: { className?: string; alt?: string }) {
+  return (
+    <div
+      className={`rig ${className}`}
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
+    >
+      <img className="rig-part rig-leg-l" src="/mascot/leg-l.png" alt="" draggable={false} />
+      <img className="rig-part rig-leg-r" src="/mascot/leg-r.png" alt="" draggable={false} />
+      <img className="rig-part rig-body" src="/mascot/body.png" alt="" draggable={false} />
+      <img className="rig-part rig-arm" src="/mascot/arm.png" alt="" draggable={false} />
+    </div>
+  );
 }

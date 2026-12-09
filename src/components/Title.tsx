@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { contact, profile } from '../content';
 import { go } from '../router';
-import { Logo, Mascot, PixelBlob } from './blocks';
+import { Mascot, PixelBlob } from './blocks';
 
-export default function Title({ hiScore }: { hiScore: number }) {
+export default function Title() {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -19,21 +19,14 @@ export default function Title({ hiScore }: { hiScore: number }) {
     <header className="hero">
       <PixelBlob />
       <Mascot className="hero-mascot" alt="Pixel-art Rahul presenting the portfolio" />
-      <div className="hero-corner tl mono">[ portfolio v2.0 ]</div>
-      <div className="hero-corner tr mono">HI-SCORE {String(hiScore).padStart(6, '0')}</div>
 
       <p className="kicker serif-italic">INTRODUCING</p>
       <h1 className="hero-title">
         <span className="serif-italic">RAHUL</span>
-        <span className="pixel">JIANDANI</span>
+        <span className="serif-italic">JIANDANI</span>
       </h1>
       <div className="hero-foot">
-        <span className="serif-italic">MS CS</span>
         <span className="slant-tag serif-italic">{profile.tagline.toUpperCase()}</span>
-        <span className="pixel usc-mark">
-          @USC
-          <Logo name="University of Southern California" className="logo-hero" />
-        </span>
       </div>
 
       <p className="mono hook">
@@ -46,18 +39,18 @@ export default function Title({ hiScore }: { hiScore: number }) {
         ))}
       </p>
 
-      <div className="title-actions">
-        <button className="press-start pixel" onClick={() => go('map')}>
-          <span className="blink">▶</span> PRESS START
-        </button>
-        <a className="title-link pixel" href={contact.resume} target="_blank" rel="noreferrer">
-          RESUME ↗
+      <button className="press-start pixel" onClick={() => go('map')}>
+        <span className="blink">▶</span> PRESS START
+      </button>
+      <p className="mono title-links">
+        <a className="link" href={contact.resume} target="_blank" rel="noreferrer">
+          resume ↗
         </a>
-        <a className="title-link pixel" href={`mailto:${contact.email}`}>
-          EMAIL ↗
+        <span aria-hidden> · </span>
+        <a className="link" href={`mailto:${contact.email}`}>
+          email ↗
         </a>
-      </div>
-      <p className="mono dim hint keys-only">enter to start · ← → to move · esc to go back</p>
+      </p>
     </header>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { contact, profile, skills } from '../content';
 import { DEFAULT_LEVEL, LEVELS } from '../levels';
 import { go } from '../router';
-import { Dialogue, Mascot, PixelBlob, Tags } from './blocks';
+import { Dialogue, PixelBlob, Tags } from './blocks';
 
 export function ContactLinks() {
   return (
@@ -74,8 +74,7 @@ export default function WorldMap({ cleared }: { cleared: string[] }) {
               onFocus={() => setSel(i)}
               onClick={() => go(`level/${l.id}`)}
             >
-              {i === sel && <Mascot className="node-sprite" />}
-              <span className="node-block pixel">{l.bonus ? '?' : l.code}</span>
+              <span className="node-block pixel">{l.code}</span>
               <span className="node-name serif-italic">
                 {l.name}
                 {done && <span className="node-star"> ★</span>}
@@ -85,9 +84,8 @@ export default function WorldMap({ cleared }: { cleared: string[] }) {
         })}
       </div>
 
-      <Dialogue speaker={cur.bonus ? 'BONUS STAGE' : `LEVEL ${cur.code}`} portrait>
-        <strong className="serif-italic">{cur.name}</strong> — {cur.blurb}{' '}
-        <span className="pixel blink nowrap keys-only">▶ ENTER</span>
+      <Dialogue speaker={cur.bonus ? 'BONUS STAGE' : `LEVEL ${cur.code}`} portrait={cur.mascot}>
+        <strong className="serif-italic">{cur.name}</strong> — {cur.blurb}
       </Dialogue>
       <p className="mono dim map-hint">
         <span className="keys-only">← → or hover to choose · enter or click to play</span>

@@ -171,9 +171,7 @@ button {
   left: 2vw;
   bottom: 3vh;
   height: min(42vh, 380px);
-  width: auto;
   filter: drop-shadow(6px 6px 0 rgba(13, 13, 13, 0.2));
-  animation: bob 1.2s steps(2) infinite;
 }
 .hero-corner {
   position: absolute;
@@ -197,28 +195,13 @@ button {
 }
 .hero-title .serif-italic {
   font-size: clamp(64px, 14vw, 190px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-.hero-title .pixel {
-  font-size: clamp(52px, 11.5vw, 156px);
-  letter-spacing: 0.01em;
+  font-weight: 400; /* regular italic: the bold cut read too chunky at this size */
+  letter-spacing: -0.02em;
 }
 .hero-foot {
   margin-top: clamp(20px, 3.5vw, 40px);
-  width: min(100%, 760px);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 16px;
-}
-.hero-foot > :first-child {
-  font-size: clamp(28px, 4.5vw, 56px);
-  justify-self: start;
-}
-.hero-foot > :last-child {
-  font-size: clamp(26px, 4vw, 50px);
-  justify-self: end;
+  display: flex;
+  justify-content: center;
 }
 .press-start {
   margin-top: clamp(28px, 4vw, 48px);
@@ -235,39 +218,19 @@ button {
   background: var(--sky-deep);
   outline: none;
 }
-.hint {
-  margin-top: 14px;
-}
 .hook {
-  margin-top: clamp(18px, 2.5vw, 28px);
+  margin-top: clamp(16px, 2vw, 24px);
   font-size: 14px;
   max-width: 92ch;
   line-height: 1.7;
 }
-.title-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-top: 18px;
+/* quiet text links under PRESS START, so the start button is the only big button */
+.title-links {
+  margin-top: 14px;
+  font-size: 14px;
 }
-.title-actions .press-start {
-  margin-top: 0;
-}
-.title-link {
-  font-size: clamp(15px, 1.6vw, 18px);
-  text-decoration: none;
-  padding: 12px 18px;
-  background: #fff;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.title-link:hover,
-.title-link:focus-visible {
-  background: #6e40c9;
-  color: #fff;
-  outline: none;
+.title-links .link {
+  padding: 0 2px;
 }
 /* show keyboard hints only where there's a keyboard/mouse */
 .touch-only {
@@ -333,15 +296,17 @@ button {
 }
 .dialogue.has-portrait {
   display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 18px;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
   align-items: center;
 }
+/* full-body mascot in this level's outfit (not a cropped face) */
 .dialogue-portrait {
-  width: 76px;
-  height: 76px;
-  border: 3px solid var(--ink);
-  background: var(--sky-2);
+  width: 80px;
+  height: 104px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(3px 3px 0 rgba(13, 13, 13, 0.2));
 }
 .dialogue-speaker {
   position: absolute;
@@ -470,10 +435,6 @@ button {
   border: 3px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
 }
-.node.bonus .node-block {
-  background: var(--ball);
-  font-size: 30px;
-}
 .node.done .node-block {
   background: var(--sky-1);
 }
@@ -481,6 +442,18 @@ button {
   background: var(--ink);
   color: var(--paper);
   transform: translateY(-2px);
+}
+/* bonus level: a gold star block (stays gold once visited; gold star on ink when selected) */
+.node.bonus .node-block,
+.node.bonus.done .node-block {
+  font-size: 30px;
+  color: #6b4400;
+  background: linear-gradient(135deg, #ffe37a 0%, #f7c21b 55%, #d99a00 100%);
+  box-shadow: inset -3px -3px 0 rgba(120, 70, 0, 0.35), inset 3px 3px 0 rgba(255, 255, 255, 0.45), 4px 4px 0 var(--ink);
+}
+.node.bonus.sel .node-block {
+  color: #f7c21b;
+  background: var(--ink);
 }
 .node-name {
   font-size: clamp(16px, 1.7vw, 20px);
@@ -492,18 +465,38 @@ button {
   font-family: var(--font-pixel);
   font-style: normal;
 }
-.node-sprite {
-  position: absolute;
-  bottom: calc(100% - 6px);
-  height: 78px;
-  width: auto;
-  pointer-events: none;
-  filter: drop-shadow(3px 3px 0 rgba(13, 13, 13, 0.25));
-  animation: bob 0.6s steps(2) infinite;
+/* ───────── Mascot rig (paper-doll: body + arm + two legs) ───────── */
+/* height comes from where it's used (.hero-mascot) */
+.rig {
+  position: relative;
+  aspect-ratio: 511 / 640;
 }
-@keyframes bob {
+.rig-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* pivots sit on the joints, as % of the 511×640 canvas */
+.rig-arm {
+  transform-origin: 58% 61%;
+  animation: rig-wave 1.8s ease-in-out infinite;
+}
+.rig-leg-l {
+  transform-origin: 31% 73%;
+}
+.rig-leg-r {
+  transform-origin: 49% 73%;
+}
+@keyframes rig-wave {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
   50% {
-    transform: translateY(-4px);
+    rotate: -10deg;
   }
 }
 
@@ -1557,13 +1550,13 @@ img.logo-hero {
 
 @media (max-width: 700px) {
   .dialogue.has-portrait {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 54px 1fr;
     gap: 12px;
     align-items: start;
   }
   .dialogue-portrait {
-    width: 48px;
-    height: 48px;
+    width: 54px;
+    height: 70px;
   }
   .dialogue {
     font-size: 17px;
@@ -1592,14 +1585,6 @@ img.logo-hero {
   }
   .hud {
     grid-template-columns: auto 1fr;
-  }
-  .hero-foot {
-    grid-template-columns: 1fr 1fr;
-  }
-  .hero-foot .slant-tag {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
   }
   .hero-corner.tr {
     display: none;
@@ -1633,17 +1618,11 @@ img.logo-hero {
     flex-direction: row;
     gap: 14px;
   }
-  .node-sprite {
-    position: static;
-    height: 56px;
-    order: 3;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .blink,
-  .node-sprite,
-  .hero-mascot {
-    animation: none;
+  .rig-part {
+    animation: none !important;
   }
 }

@@ -33,7 +33,7 @@ export default function App() {
   const onTitle = !level && route !== 'map';
 
   let where = 'WORLD MAP';
-  if (level) where = level.bonus ? 'BONUS ?-?' : `LEVEL ${level.code}`;
+  if (level) where = level.bonus ? 'BONUS ★' : `LEVEL ${level.code}`;
 
   return (
     <>
@@ -56,7 +56,7 @@ export default function App() {
       ) : route === 'map' ? (
         <WorldMap cleared={cleared} />
       ) : (
-        <Title hiScore={score} />
+        <Title />
       )}
     </>
   );

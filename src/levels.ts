@@ -10,6 +10,8 @@ export type LevelDef = {
   blurb: string;
   /** pixel logos shown under the level title */
   logos: string[];
+  /** the mascot outfit for this level, shown in its dialogue boxes */
+  mascot: string;
   /** position on the world map, in % of the map box */
   x: number;
   y: number;
@@ -19,50 +21,55 @@ export type LevelDef = {
 export const LEVELS: LevelDef[] = [
   {
     id: 'undergrad',
-    code: '1-1',
+    code: '1',
     name: 'Undergrad',
     sub: 'B.Tech Data Science · NMIMS, Mumbai · 2021–2025',
     logos: ['SVKM NMIMS Mukesh Patel School of Technology Management & Engineering'],
+    mascot: '/mascot/levels/undergrad.png',
     blurb: 'Where it started: a B.Tech in Data Science, an IEEE paper, and projects from emotion recognition to OCR and stock prediction.',
     x: 12,
     y: 66,
   },
   {
     id: 'work',
-    code: '1-2',
+    code: '2',
     name: 'Work & Internships',
     sub: 'Unilever · Kypsa · Agilityx.ai · Mumbai · 2024–2026',
     logos: [],
+    mascot: '/mascot/levels/work.png',
     blurb: 'From my first internship building ML pipelines on Azure to consumer R&D at Unilever: claim prediction and statistical modeling.',
     x: 31,
     y: 30,
   },
   {
     id: 'startup',
-    code: '1-3',
+    code: '3',
     name: 'Start Up',
     sub: 'MEDHA · Co-founder (1 of 3) · Oct 2025 – Present · Piloting',
     logos: [],
+    mascot: '/mascot/levels/startup.png',
     blurb: 'MEDHA helps brands that make everyday products like shampoo, toothpaste and snacks figure out which marketing lines will actually work, before they spend money testing them.',
     x: 50,
     y: 66,
   },
   {
     id: 'masters',
-    code: '1-4',
+    code: '4',
     name: 'Masters & Academia',
     sub: 'M.S. Computer Science · USC · Expected May 2028',
     logos: ['University of Southern California'],
+    mascot: '/mascot/levels/masters.png',
     blurb: "Now: a CS master's at USC, research on how LLMs behave, and the papers that got me here.",
     x: 69,
     y: 30,
   },
   {
     id: 'lucky',
-    code: '?-?',
+    code: '★',
     name: "I'm Feeling Lucky",
     sub: 'Bonus stage',
     logos: [],
+    mascot: '/mascot-tennis.png',
     blurb: 'Off the clock: club-level tennis (you can play), a monthly magazine, and other side quests.',
     x: 87,
     y: 66,

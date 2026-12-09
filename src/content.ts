@@ -18,7 +18,7 @@ export const profile = {
   seeking: 'ML/SWE internships',
   grad: 'May 2028',
   /** one-line hook for the title screen */
-  hook: 'Seeking ML/SWE internships · MS CS @ USC, May 2028 · ex-Unilever R&D · Co-founder, MEDHA',
+  hook: 'ex-Unilever R&D · Co-founder, MEDHA',
   interests: ['machine learning', 'NLP', 'magazines', 'tennis'],
   bio: [
     "I build ML systems that predict how people will react to products, and I truly believe building great tools should always empower people and businesses. At Unilever R&D I built a deep-learning model for pre-launch claim prediction, and I'm one of three co-founders of MEDHA, a claim-scoring startup. Now I'm doing an MS in CS at USC, researching how LLMs behave, and I've published at IEEE. Off the clock I wrote and designed 12 issues of a magazine, Jack of All.",
