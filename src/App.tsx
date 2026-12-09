@@ -21,7 +21,8 @@ export default function App() {
 
   useEffect(() => { localStorage.setItem('rj-cleared', JSON.stringify(cleared)); }, [cleared]);
   useEffect(() => { localStorage.setItem('rj-best-rally', JSON.stringify(best)); }, [best]);
-  useEffect(() => { window.scrollTo(0, 0); }, [route]);
+  // jump (not smooth-scroll) to the top on a route change: the visible scroll was the "jitter"
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [route]);
 
   const clear = useCallback((id: string) => setCleared((c) => (c.includes(id) ? c : [...c, id])), []);
   const reportRally = useCallback((r: number) => setBest((b) => Math.max(b, r)), []);
@@ -51,13 +52,16 @@ export default function App() {
         </header>
       )}
 
-      {level ? (
-        <Level level={level} onClear={clear} best={best} onRally={reportRally} />
-      ) : route === 'map' ? (
-        <WorldMap cleared={cleared} />
-      ) : (
-        <Title />
-      )}
+      {/* keyed by route so each page gets a short, motion-free fade-in */}
+      <div key={route} className="route-view">
+        {level ? (
+          <Level level={level} onClear={clear} best={best} onRally={reportRally} />
+        ) : route === 'map' ? (
+          <WorldMap cleared={cleared} />
+        ) : (
+          <Title />
+        )}
+      </div>
     </>
   );
 }

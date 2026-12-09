@@ -8,12 +8,13 @@ import Medha from './Medha';
 import Tennis from './Tennis';
 import { ContactLinks } from './WorldMap';
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const introKey = (id: string) => `rj-intro-${id}`;
-/** The "LEVEL 1-1" splash plays only the first time a level is entered in a session. */
-const shouldIntro = (id: string) => !reducedMotion() && !sessionStorage.getItem(introKey(id));
-
 type Props = { level: LevelDef; onClear: (id: string) => void; best: number; onRally: (r: number) => void };
+
+const INTRO_MS = 750;
+const introKey = (id: string) => `rj-intro-${id}`;
+/** The "LEVEL 3 / Start Up" title card: first visit to each level per session, never for reduced motion. */
+const shouldIntro = (id: string) =>
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem(introKey(id));
 
 export default function Level({ level, onClear, best, onRally }: Props) {
   const [intro, setIntro] = useState(() => shouldIntro(level.id));
@@ -26,7 +27,7 @@ export default function Level({ level, onClear, best, onRally }: Props) {
     }
     sessionStorage.setItem(introKey(level.id), '1');
     setIntro(true);
-    const t = setTimeout(() => setIntro(false), 1400);
+    const t = setTimeout(() => setIntro(false), INTRO_MS);
     return () => clearTimeout(t);
   }, [level.id, onClear]);
 

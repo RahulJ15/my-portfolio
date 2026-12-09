@@ -108,8 +108,8 @@ button {
   inset: 0;
   pointer-events: none;
   z-index: 100;
-  opacity: 0.22;
-  mix-blend-mode: multiply;
+  /* plain translucent overlay: blending it over the whole page every frame made animations stutter */
+  opacity: 0.14;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.55 0 0 0 0 0.6 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -660,6 +660,7 @@ img.logo-hero {
   box-shadow: 2px 2px 0 var(--sky-deep);
 }
 
+/* ───────── Level title card: 0.75s, holds then fades smoothly (opacity only, no movement) ───────── */
 .level-intro {
   position: fixed;
   inset: 0;
@@ -672,7 +673,7 @@ img.logo-hero {
   background: var(--ink);
   color: var(--paper);
   cursor: pointer;
-  animation: intro-out 1.4s steps(1) forwards;
+  animation: intro-out 0.75s ease-in forwards;
 }
 .level-intro .pixel {
   font-size: clamp(28px, 5vw, 56px);
@@ -684,10 +685,21 @@ img.logo-hero {
   text-align: center;
 }
 @keyframes intro-out {
-  85% {
+  0%,
+  65% {
     opacity: 1;
   }
   100% {
+    opacity: 0;
+  }
+}
+
+/* ───────── Page change: a short opacity-only fade (no zoom or movement, motion-sickness safe) ───────── */
+.route-view {
+  animation: page-in 0.18s ease-out;
+}
+@keyframes page-in {
+  from {
     opacity: 0;
   }
 }
@@ -1620,9 +1632,13 @@ img.logo-hero {
   }
 }
 
+/* visitors who ask for less motion get none: no fades, waves, hovers lifts or sliding covers */
 @media (prefers-reduced-motion: reduce) {
-  .blink,
-  .rig-part {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

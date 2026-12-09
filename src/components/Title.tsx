@@ -40,7 +40,7 @@ export default function Title() {
       </p>
 
       <button className="press-start pixel" onClick={() => go('map')}>
-        <span className="blink">▶</span> PRESS START
+        ▶ PRESS START
       </button>
       <p className="mono title-links">
         <a className="link" href={contact.resume} target="_blank" rel="noreferrer">
